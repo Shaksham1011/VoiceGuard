@@ -1,9 +1,15 @@
+
 services:
   - type: web
-    name: voiceguard-safety-api
+    name: voiceguard-safety
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt && pip install -e .
+    buildCommand: pip install --only-binary=:all: -r requirements.txt && pip install --no-deps -e .
     startCommand: uvicorn voiceguard.api:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: PYTHONPATH
+        value: src
