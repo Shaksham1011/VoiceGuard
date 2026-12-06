@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voiceguard-yubi"
+version = "1.1.0"
+description = "Explainable voice-agent safety auditing dashboard and invariant verification framework"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+voiceguard = "voiceguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+voiceguard = ["policy.json", "web/*.html", "web/*.css", "web/*.js"]

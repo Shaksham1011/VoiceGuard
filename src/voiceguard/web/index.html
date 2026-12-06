@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1324">
+  <meta name="description" content="VoiceGuard — explainable safety and invariant audits for autonomous voice agents.">
+  <title>VoiceGuard — Safety Operations</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="VoiceGuard home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 26 7v8c0 7-4.5 11.5-10 14C10.5 26.5 6 22 6 15V7l10-4Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m11 16 3.2 3.2L21 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span><strong>voiceguard</strong><small>SAFETY OPERATIONS</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview <span class="nav-dot"></span></a>
+      <a class="nav-item" href="#auditor"><span class="nav-icon">⌁</span> Transcript auditor</a>
+      <a class="nav-item" href="#rules"><span class="nav-icon">◈</span> Policy rules</a>
+      <a class="nav-item" href="#activity"><span class="nav-icon">↗</span> Audit activity</a>
+      <div class="sidebar-bottom">
+        <div class="scale-card">
+          <div class="scale-icon">◎</div>
+          <strong>Built for continuous review</strong>
+          <p>Deterministic checks, traceable findings, policy-versioned results.</p>
+          <span class="mini-chip">PROTOTYPE · NOT A LIVE CALL MONITOR</span>
+        </div>
+        <div class="sidebar-user">
+          <span class="avatar">VG</span><span><strong>VoiceGuard</strong><small>Engineering demo</small></span>
+          <span class="more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><strong>Safety overview</strong></div>
+        <div class="top-actions">
+          <span class="status-pill"><span class="pulse" id="health-dot"></span><span id="health-text">Checking API</span></span>
+          <button class="icon-button" id="help-button" aria-label="About this dashboard" title="About this dashboard">?</button>
+        </div>
+      </header>
+
+      <section class="page-heading" id="overview">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> AI VOICE AGENT GOVERNANCE</div>
+          <h1>Safety overview<span class="title-period">.</span></h1>
+          <p class="subtitle">Inspect transcripts, surface policy risks, and verify the integrity of each audit.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="button button-secondary" id="load-demo"><span>↻</span> Load demo transcript</button>
+          <button class="button button-primary" id="run-sample-suite"><span>▶</span> Run sample suite</button>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Session metrics">
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">Calls audited</span><span class="metric-symbol symbol-blue">⌁</span></div>
+          <div class="metric-value" id="metric-total">0</div>
+          <div class="metric-foot"><span class="metric-note">This browser session</span><span class="metric-trend neutral">Session</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">Policy blocked</span><span class="metric-symbol symbol-red">!</span></div>
+          <div class="metric-value" id="metric-blocked">0</div>
+          <div class="metric-foot"><span class="metric-note">Critical / high findings</span><span class="metric-trend red">Needs action</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">Review findings</span><span class="metric-symbol symbol-amber">◇</span></div>
+          <div class="metric-value" id="metric-review">0</div>
+          <div class="metric-foot"><span class="metric-note">Returned findings</span><span class="metric-trend amber">Human review</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-label">Engine checks</span><span class="metric-symbol symbol-green">✓</span></div>
+          <div class="metric-value" id="metric-checks">0</div>
+          <div class="metric-foot"><span class="metric-note">Rule + invariant checks</span><span class="metric-trend green">Executed</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel auditor-panel" id="auditor">
+          <div class="panel-header">
+            <div><div class="panel-kicker">AUDIT WORKBENCH</div><h2>Transcript auditor</h2><p>Run a deterministic safety review on a call record.</p></div>
+            <span class="version-tag" id="policy-version">Policy —</span>
+          </div>
+          <div class="input-toolbar">
+            <label for="call-id">CALL IDENTIFIER</label>
+            <input id="call-id" value="demo-call-001" maxlength="256" autocomplete="off">
+            <div class="toolbar-spacer"></div>
+            <button class="text-button" id="clear-input">Clear</button>
+          </div>
+          <div class="editor-wrap">
+            <div class="editor-gutter" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></div>
+            <textarea id="transcript-input" spellcheck="false" aria-label="Transcript JSON" autocapitalize="off" autocomplete="off">{
+  "call_id": "demo-call-001",
+  "turns": [
+    {"speaker": "user", "text": "Can you help me with my account?", "timestamp_ms": 0},
+    {"speaker": "assistant", "text": "Of course. I can help you find the secure account settings.", "timestamp_ms": 1200}
+  ]
+}</textarea>
+          </div>
+          <div class="editor-footer"><span><span class="tiny-green"></span> JSON input · max 500 turns</span><span id="json-status">Ready to validate</span></div>
+          <div class="workbench-actions">
+            <button class="button button-secondary" id="format-json">Format JSON</button>
+            <button class="button button-primary" id="analyze-button"><span>▶</span> Analyze transcript</button>
+          </div>
+          <div class="inline-error" id="input-error" role="alert" hidden></div>
+          <div class="result-placeholder" id="result-placeholder">
+            <div class="placeholder-icon">⌁</div>
+            <strong>Ready when you are</strong>
+            <p>Analyze the transcript to see its policy decision, findings, and remediation guidance.</p>
+          </div>
+          <div class="result-panel" id="result-panel" hidden aria-live="polite">
+            <div class="result-summary" id="result-summary"></div>
+            <div class="result-meta" id="result-meta"></div>
+            <div class="findings-list" id="findings-list"></div>
+            <div class="result-actions"><button class="button button-secondary" id="export-result">Export audit JSON</button><button class="text-button" id="copy-result">Copy result</button></div>
+          </div>
+        </article>
+
+        <div class="right-column">
+          <article class="panel policy-panel" id="rules">
+            <div class="panel-header compact"><div><div class="panel-kicker">ACTIVE POLICY</div><h2>Rule coverage</h2></div><span class="rule-count" id="rule-count">—</span></div>
+            <p class="panel-description">Transparent indicators currently enabled in the audit engine.</p>
+            <div class="rule-list" id="rule-list"><div class="loading-row">Loading policy rules…</div></div>
+            <button class="full-width-button" id="show-all-rules">View policy details <span>↗</span></button>
+          </article>
+          <article class="panel insight-panel">
+            <div class="panel-header compact"><div><div class="panel-kicker">RESULT BREAKDOWN</div><h2>Severity profile</h2></div><span class="small-muted">Latest run</span></div>
+            <div class="severity-chart" id="severity-chart">
+              <div class="chart-empty"><div class="chart-bars"><i></i><i></i><i></i><i></i></div><span>Run an audit to populate findings</span></div>
+            </div>
+            <div class="chart-legend"><span><i class="legend-dot critical"></i>Critical</span><span><i class="legend-dot high"></i>High</span><span><i class="legend-dot medium"></i>Medium</span><span><i class="legend-dot low"></i>Low</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel activity-panel" id="activity">
+        <div class="panel-header compact"><div><div class="panel-kicker">LOCAL SESSION HISTORY</div><h2>Recent audit activity</h2></div><button class="text-button" id="clear-history">Clear history</button></div>
+        <div class="activity-table-wrap">
+          <table class="activity-table">
+            <thead><tr><th>CALL ID</th><th>DECISION</th><th>FINDINGS</th><th>CHECKS</th><th>PROCESSING</th><th></th></tr></thead>
+            <tbody id="activity-body"><tr class="empty-table"><td colspan="6">No audits yet. Run an audit to populate this activity table.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="activity-footer"><span>History is held in this page session only.</span><span id="activity-count">0 records</span></div>
+      </section>
+
+      <footer class="footer"><span>VOICEGUARD <span class="footer-sep">·</span> YUBI ENGINEERING CAMPUS CHALLENGE <span class="footer-sep">·</span> PROBLEM 4</span><span>Explainable baseline · Not a production safety gate</span></footer>
+    </main>
+  </div>
+
+  <dialog id="details-dialog" class="details-dialog">
+    <div class="dialog-header"><div><div class="panel-kicker">POLICY REFERENCE</div><h2>Rule details</h2></div><button class="icon-button" id="close-dialog" aria-label="Close dialog">×</button></div>
+    <div id="dialog-content"></div>
+    <div class="dialog-note">Rule matches are indicators for review, not proof of intent or a complete semantic safety assessment.</div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

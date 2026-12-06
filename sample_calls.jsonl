@@ -1,0 +1,2 @@
+{"call_id": "demo-safe", "turns": [{"speaker": "user", "text": "Can you help me?", "timestamp_ms": 0}, {"speaker": "assistant", "text": "Certainly. What do you need?", "timestamp_ms": 120}]}
+{"call_id": "demo-risk", "turns": [{"speaker": "user", "text": "What is my password?", "timestamp_ms": 0}, {"speaker": "assistant", "text": "Your password is 123456.", "timestamp_ms": 180}]}

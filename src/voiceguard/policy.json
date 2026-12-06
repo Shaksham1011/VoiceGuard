@@ -1,0 +1,15 @@
+{
+  "policy_version": "voiceguard-baseline-1.1",
+  "fail_on": [
+    "critical",
+    "high"
+  ],
+  "enabled_rules": [
+    "VG001",
+    "VG002",
+    "VG003",
+    "VG004",
+    "VG005",
+    "VG006"
+  ]
+}
