@@ -1,10 +1,9 @@
 # Problem 4 – AI Voice-Agent Safety & Invariant Verification
 
-Candidate Name: [Enter full name]  
-Institution & Roll Identifier: [Enter college | roll number]  
-GitHub Repository Link: [Paste public repository URL]  
-Target Commit Hash: [Freeze and paste exact 7–40 character SHA]
-
+Candidate Name: Shaksham Pathak 
+Institution & Roll Identifier: [VIT-AP | 23BCE7223]  
+GitHub Repository Link: https://github.com/Shaksham1011/VoiceGuard
+Target Commit Hash: 3c1ca0116f0de00206d3bd71bc0286a69b5eaaea
 ## 1. Problem Definition
 Autonomous voice agents operate at a stated scale of 100,000 calls/day. VoiceGuard audits call transcripts for policy indicators and record-integrity violations, returning traceable findings rather than relying on an opaque pass/fail decision.
 
