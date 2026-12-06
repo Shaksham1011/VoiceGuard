@@ -2,6 +2,8 @@
 
 **Yubi Engineering Campus Challenge · Problem 4**
 
+Live Demo: https://voiceguard-yb2u.onrender.com
+
 VoiceGuard is an explainable transcript-audit prototype for autonomous voice agents. It combines a deterministic policy rule pack, record invariants, redacted evidence, a versioned policy, a REST API, a responsive browser dashboard, automated tests, and reproducible synthetic measurements.
 
 > Scope statement: VoiceGuard is a research/engineering prototype. It is not an audio transcription system, live-call monitor, or production safety gate. Regex indicators are not a complete semantic classifier.
